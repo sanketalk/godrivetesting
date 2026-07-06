@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #00f0ff;
+  --color-primary-glow: rgba(0, 240, 255, 0.15);
+  --color-primary-dark: #00a2ff;
+  --color-accent: #7000ff;
+  --color-accent-glow: rgba(112, 0, 255, 0.15);
+  --color-dark-bg: #020206;
+  --color-dark-surface: #0b0d19;
+  --color-dark-surface-hover: #12162a;
+  --color-dark-border: rgba(255, 255, 255, 0.08);
+  --color-dark-text-primary: #f8fafc;
+  --color-dark-text-secondary: #94a3b8;
+  
+  --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+  
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-glow-pulse: glow-pulse 3s infinite alternate;
+  --animate-scroll-carousel: scroll-carousel 40s linear infinite;
+  
+  @keyframes glow-pulse {
+    0% { box-shadow: 0 0 10px rgba(0, 240, 255, 0.2), 0 0 20px rgba(0, 240, 255, 0.1); }
+    100% { box-shadow: 0 0 25px rgba(0, 240, 255, 0.4), 0 0 45px rgba(0, 240, 255, 0.2); }
+  }
+  @keyframes scroll-carousel {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+}
+
+:root {
+  --background: #020206;
+  --foreground: #f8fafc;
+  --primary: #00f0ff;
+  --accent: #7000ff;
+  color-scheme: dark;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #020206;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00f0ff;
+}
+
+/* Custom Styling Classes */
+body {
+  background-color: #020206;
+  color: #f8fafc;
+  overflow-x: hidden;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Glassmorphism Panels */
+.glass-panel {
+  background: rgba(11, 13, 25, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.glass-panel-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.glass-panel-hover:hover {
+  background: rgba(18, 22, 42, 0.8);
+  border-color: rgba(0, 240, 255, 0.3);
+  box-shadow: 0 10px 40px 0 rgba(0, 240, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Neon Glow Utilities */
+.neon-glow-blue {
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.25);
+}
+.neon-glow-purple {
+  box-shadow: 0 0 15px rgba(112, 0, 255, 0.25);
+}
+.neon-border {
+  border: 1px solid rgba(0, 240, 255, 0.2);
+}
+.neon-border-hover:hover {
+  border-color: rgba(0, 240, 255, 0.6);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.25);
+}
+
+/* Cyber Grid Background Effect */
+.cyber-grid {
+  background-image: 
+    linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  background-position: center center;
+}
+
+/* Glowing Radial Circles */
+.glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Text Gradient */
+.text-gradient-cyan {
+  background: linear-gradient(135deg, #ffffff 30%, #00f0ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-neon {
+  background: linear-gradient(135deg, #00f0ff 0%, #7000ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Utilities for hiding scrollbars but keeping functionality */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
